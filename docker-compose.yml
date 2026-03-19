@@ -1,0 +1,41 @@
+version: "3.9"
+
+# ==============================================================================
+# Pingflow — Docker Compose
+# ==============================================================================
+# Local development stack.
+#
+# Usage:
+#   docker compose up          # Start in foreground
+#   docker compose up -d       # Start in background
+#   docker compose down        # Stop and remove containers
+#   docker compose logs -f     # Tail logs
+# ==============================================================================
+
+services:
+  # ── Pingflow Bot & API ─────────────────────────────────────────────────────
+  pingflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: pingflow
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8787:8787"
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8787/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - pingflow-net
+
+networks:
+  pingflow-net:
+    driver: bridge

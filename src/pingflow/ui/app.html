@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#050a14"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="description" content="Ping Flow finds your ideal customers using AI and drafts personalized outreach. You just hit send."/>
+<title>Ping Flow — AI Lead Discovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#050a14;color:#e2e8f0;overflow-x:hidden;min-height:100dvh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+a{color:inherit;text-decoration:none}button{border:none;cursor:pointer;background:none;color:inherit;font:inherit}input,textarea,select{font:inherit}
+
+:root{
+--bg0:#050a14;--bg1:#0a1122;--bg2:#111827;--bg3:#1e293b;--bg4:#334155;
+--t0:#f8fafc;--t1:#e2e8f0;--t2:#94a3b8;--t3:#64748b;--t4:#475569;
+--em:#10b981;--el:#34d399;--ed:#059669;--eg:rgba(16,185,129,.12);
+--red:#ef4444;--ora:#f59e0b;--blu:#3b82f6;--pur:#a855f7;
+--r:14px;--rs:10px;--rx:8px;
+}
+
+.g{background:rgba(10,17,34,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);transition:border-color .2s,box-shadow .2s}
+.g:hover{border-color:rgba(255,255,255,.08)}.gg:hover{border-color:rgba(16,185,129,.2);box-shadow:0 0 30px rgba(16,185,129,.06)}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{box-shadow:0 0 0 8px transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes typing{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+.afu{animation:fu .4s ease-out both}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--rs);font-weight:600;font-size:14px;transition:all .2s;white-space:nowrap}
+.bp{background:linear-gradient(135deg,var(--em),var(--ed));color:#fff;box-shadow:0 2px 16px rgba(16,185,129,.25)}
+.bp:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(16,185,129,.35)}.bp:active{transform:translateY(0)}
+.bp:disabled{opacity:.5;pointer-events:none}
+.bs{background:rgba(30,41,59,.6);color:var(--t2);border:1px solid rgba(255,255,255,.06)}.bs:hover{background:rgba(51,65,85,.6);color:var(--t1)}
+
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.02em}
+.tg{background:rgba(16,185,129,.1);color:var(--el)}.tb{background:rgba(59,130,246,.12);color:#60a5fa}.tp{background:rgba(168,85,247,.12);color:#c084fc}
+.ty{background:rgba(234,179,8,.12);color:#facc15}.trt{background:rgba(239,68,68,.12);color:#f87171}.to{background:rgba(249,115,22,.12);color:#fb923c}
+
+.inp{background:rgba(10,17,34,.6);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:12px 14px;color:var(--t1);font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.inp:focus{border-color:rgba(16,185,129,.4);box-shadow:0 0 0 3px rgba(16,185,129,.06)}
+.inp::placeholder{color:var(--t4)}
+
+.tog{position:relative;width:44px;height:24px;background:var(--bg3);border-radius:12px;cursor:pointer;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--em)}.tog::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .2s}.tog.on::after{transform:translateX(20px)}
+
+.sr{position:relative;display:inline-flex;align-items:center;justify-content:center}.sr svg{transform:rotate(-90deg)}.sr-v{position:absolute;font-weight:800;line-height:1}
+.gt{background:linear-gradient(135deg,var(--el),var(--em));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.st{font-size:12px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;z-index:400;padding:14px 24px;border-radius:var(--rs);font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.4);transform:translate(-50%,-20px);opacity:0;transition:all .3s;pointer-events:none;text-align:center;max-width:400px;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}.tok{background:rgba(16,185,129,.92);color:#fff}.ter{background:rgba(239,68,68,.92);color:#fff}
+
+/* Modal */
+.mo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
+.mo.show{opacity:1;visibility:visible}.mo-c{background:var(--bg1);border:1px solid rgba(255,255,255,.08);border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s}.mo.show .mo-c{transform:scale(1)}
+
+/* Auth */
+.auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,rgba(16,185,129,.06) 0%,transparent 60%)}
+.auth-box{width:100%;max-width:380px}
+.auth-box h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;text-align:center}
+.auth-box .sub{color:var(--t3);font-size:14px;margin-bottom:28px;line-height:1.5;text-align:center}
+.auth-box label{font-size:12px;font-weight:600;color:var(--t3);display:block;margin-bottom:6px}
+.auth-box .field{margin-bottom:16px}
+.auth-box .err{font-size:12px;color:var(--red);margin-top:6px;min-height:16px}
+.otp-grid{display:flex;gap:8px;justify-content:center;margin:28px 0}
+.otp-grid input{width:48px;height:56px;text-align:center;font-size:24px;font-weight:700;border-radius:var(--rs)}
+.auth-link{text-align:center;margin-top:20px;font-size:13px;color:var(--t3)}
+.auth-link button{color:var(--el);font-weight:600}
+.auth-sep{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--t4);font-size:11px;font-weight:600}
+.auth-sep::before,.auth-sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+
+/* Nav */
+.lp-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;transition:all .3s}
+.lp-nav.scrolled{background:rgba(5,10,20,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.04)}
+.lp-wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* App layout */
+.ni{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--rx);font-size:13px;font-weight:500;color:var(--t3);cursor:pointer;transition:all .15s}
+.ni:hover{background:rgba(255,255,255,.03);color:var(--t1)}.ni.a{background:var(--eg);color:var(--el)}
+.mn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 4px;font-size:10px;font-weight:600;color:var(--t4);cursor:pointer;flex:1;transition:color .15s}
+.mn.a{color:var(--el)}.mn i{font-size:22px;line-height:1;font-style:normal}
+.sidebar{display:none}.main{padding:16px 16px 88px;max-width:680px;margin:0 auto;width:100%}
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,17,34,.92);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.04);padding:4px 0;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+@media(min-width:768px){
+.sidebar{display:flex;flex-direction:column;width:220px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.04);padding:20px 14px;position:sticky;top:0;height:100dvh}
+.main{padding:24px 32px 32px;max-width:800px}.mbar{display:none!important}
+}
+
+/* Help Widget */
+.hw{position:fixed;bottom:90px;right:16px;z-index:200}
+@media(min-width:768px){.hw{bottom:24px;right:24px}}
+.hw-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--ed));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 4px 20px rgba(16,185,129,.35);transition:transform .2s,box-shadow .2s;position:relative}
+.hw-btn:hover{transform:scale(1.05);box-shadow:0 6px 28px rgba(16,185,129,.45)}
+.hw-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:var(--red);border-radius:50%;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg0)}
+.hw-panel{position:absolute;bottom:68px;right:0;width:360px;max-width:calc(100vw - 32px);background:var(--bg1);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden;max-height:520px}
+.hw-panel.open{display:flex}
+.hw-head{padding:16px 20px;background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.05));border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between}
+.hw-msgs{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-height:220px;max-height:360px}
+.hw-msg{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;max-width:88%;animation:fu .3s ease-out both}
+.hw-msg.bot{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.1);align-self:flex-start;border-bottom-left-radius:4px}
+.hw-msg.usr{background:var(--bg3);align-self:flex-end;border-bottom-right-radius:4px}
+.hw-quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px;border-top:1px solid rgba(255,255,255,.02)}
+.hw-quick button{padding:5px 12px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(16,185,129,.08);color:var(--el);border:1px solid rgba(16,185,129,.15);transition:all .15s}
+.hw-quick button:hover{background:rgba(16,185,129,.15)}
+.hw-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.04);display:flex;gap:8px}
+.hw-foot input{flex:1;padding:10px 14px;border-radius:20px}
+.hw-foot button{width:40px;height:40px;border-radius:50%;background:var(--em);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.hw-foot button:hover{transform:scale(1.05)}
+.hw-typing{display:flex;gap:4px;padding:10px 14px;align-self:flex-start}
+.hw-typing span{width:6px;height:6px;background:var(--el);border-radius:50%;animation:typing 1.2s infinite}
+.hw-typing span:nth-child(2){animation-delay:.2s}
+.hw-typing span:nth-child(3){animation-delay:.4s}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:500;background:var(--bg0);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+#splash.h{opacity:0;visibility:hidden;pointer-events:none}
+.slogo{width:72px;height:72px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 8px 40px rgba(16,185,129,.3);animation:flt 2s ease-in-out infinite}
+.sload{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--em);border-radius:50%;animation:spin .8s linear infinite;margin-top:28px}
+
+.lc2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Price cards */
+.prc{padding:32px 24px;text-align:center;position:relative}
+.prc-pop{border-color:rgba(16,185,129,.25)}
+.prc-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--em);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px}
+
+/* Feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat-card{padding:24px;text-align:left}
+.feat-card h3{font-size:15px;font-weight:700;margin:12px 0 6px}
+.feat-card p{font-size:13px;color:var(--t3);line-height:1.5}
+
+/* Testimonial */
+.test-card{padding:28px;text-align:left}
+.test-card q{font-size:15px;color:var(--t1);line-height:1.6;font-style:italic;display:block;margin-bottom:16px}
+.test-card .who{display:flex;align-items:center;gap:10px}
+.test-card .who .av{width:36px;height:36px;background:linear-gradient(135deg,var(--blu),var(--pur));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="slogo">PF</div><div class="sload"></div><h2 style="margin-top:24px;font-size:20px;font-weight:700;letter-spacing:-.02em">Ping Flow</h2><p style="color:var(--t3);font-size:13px;margin-top:6px">Loading your leads...</p></div>
+<div id="toast" class="toast"></div>
+<div id="pay-modal" class="mo" onclick="if(event.target===this)closePay()"><div class="mo-c" id="pay-content"></div></div>
+<div id="root"></div>
+
+<script>
+var API="/api";
+var S={
+  view:"landing",page:"dashboard",leads:[],signals:[],plan:null,user:null,settings:null,
+  selLead:null,scanning:false,filter:"all",search:"",loaded:false,
+  authEmail:"",authStep:"login",
+  helpOpen:false,
+  helpMsgs:[{bot:true,text:"Hi! I'm here to help. What can I do for you?"}],
+  helpSending:false,helpUnread:0
+};
+
+/* ═══ UTILS ═══ */
+function api(p,o){o=o||{};var h=Object.assign({"Content-Type":"application/json"},o.headers||{});var tk=localStorage.getItem("pf_token");if(tk)h["Authorization"]="Bearer "+tk;return fetch(API+p,Object.assign({},o,{headers:h})).then(function(r){if(!r.ok)throw r;return r.json()}).catch(function(e){if(e.json)return e.json().then(function(j){throw j});throw e})}
+function esc(s){return(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]||c})}
+function ago(d){if(!d)return"";var s=Math.floor((Date.now()-new Date(d).getTime())/1000);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
+function scol(s){return s>=80?"var(--red)":s>=60?"var(--ora)":s>=40?"var(--blu)":"var(--t4)"}
+function sring(score,sz){sz=sz||44;var r=(sz-8)/2,c=2*Math.PI*r,p=c*(1-score/100),fs=sz<40?11:sz<50?12:14;return '<div class="sr" style="width:'+sz+'px;height:'+sz+'px"><svg width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'"><circle cx="'+(sz/2)+'" cy="'+(sz/2)+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="3"/><circle cx="'+(sz/2)+'" cy="'+(sz/2)+'" r="'+r+'" fill="none" stroke="'+scol(score)+'" stroke-width="3" stroke-dasharray="'+c+'" stroke-dashoffset="'+p+'" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/></svg><span class="sr-v" style="font-size:'+fs+'px;color:'+scol(score)+'">'+score+'</span></div>'}
+
+var SICO={linkedin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#60a5fa"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',reddit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#fb923c"><circle cx="12" cy="12" r="10"/></svg>',twitter:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',hackernews:'<svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#fb923c"/><path d="M7.67 6.12h1.2l3.13 6 3.13-6h1.2l-3.53 7.15V18.7h-1.05v-5.43L7.67 6.12z" fill="#fff"/></svg>'};
+function sico(s){return SICO[s]||'<span style="font-size:14px">&#127760;</span>'}
+function slab(s){return{linkedin:"LinkedIn",reddit:"Reddit",twitter:"X",hackernews:"Hacker News"}[s]||s}
+function pbad(p){return{urgent:'<span class="tag trt">URGENT</span>',high:'<span class="tag to">HIGH</span>',medium:'<span class="tag ty">MEDIUM</span>',low:'<span class="tag" style="background:rgba(100,116,139,.12);color:var(--t3)">LOW</span>'}[p]||""}
+function sbad(s){return{"new":'<span class="tag tb">New</span>',contacted:'<span class="tag tp">Contacted</span>',qualified:'<span class="tag ty">Qualified</span>',won:'<span class="tag tg">Won</span>'}[s]||""}
+function toast(msg,ok){var t=document.getElementById("toast");t.className="toast "+(ok!==false?"tok":"ter")+" show";t.textContent=msg;setTimeout(function(){t.classList.remove("show")},3000)}
+function chk(t){return '<span style="color:var(--em);font-weight:700;flex-shrink:0">&#10003;</span>'}
+
+/* ═══ AUTH ═══ */
+function renderAuth(){
+  var h='<div class="auth-wrap"><div class="auth-box">';
+  h+='<div style="text-align:center;margin-bottom:28px"><div style="width:52px;height:52px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;box-shadow:0 6px 28px rgba(16,185,129,.25);margin-bottom:12px">PF</div></div>';
+
+  if(S.authStep==="register"){
+    h+='<h1>Create your account</h1>';
+    h+='<p class="sub">Start your 14-day free trial. No credit card needed.</p>';
+    h+='<div class="field"><label>Full Name</label><input class="inp" id="a-name" placeholder="Your name" autocomplete="name"/></div>';
+    h+='<div class="field"><label>Work Email</label><input class="inp" id="a-email" type="email" placeholder="you@company.com" autocomplete="email"/></div>';
+    h+='<div class="field"><label>Password</label><input class="inp" id="a-pass" type="password" placeholder="Min 6 characters" autocomplete="new-password"/></div>';
+    h+='<div id="a-err" class="err"></div>';
+    h+='<button class="btn bp" style="width:100%;margin-top:4px;padding:14px" onclick="doRegister()">Create Account</button>';
+    h+='<div class="auth-link">Already have an account? <button onclick="S.authStep=\'login\';render()">Sign in</button></div>';
+  } else if(S.authStep==="verify"){
+    h+='<h1>Verify your email</h1>';
+    h+='<p class="sub">We sent a 6-digit code to<br/><strong style="color:var(--t1)">'+esc(S.authEmail)+'</strong></p>';
+    h+='<div class="otp-grid" id="otp-grid">';
+    for(var i=0;i<6;i++) h+='<input class="inp" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:46px;height:54px;text-align:center;font-size:22px;font-weight:700;padding:0" oninput="otpNext(this,'+i+')" onkeydown="otpBack(event,this,'+i+')" onfocus="this.select()"/>';
+    h+='</div>';
+    h+='<div id="a-err" class="err" style="text-align:center"></div>';
+    h+='<button class="btn bp" style="width:100%;margin-top:4px;padding:14px" onclick="doVerify()">Verify & Continue</button>';
+    h+='<div class="auth-link">Didn\'t receive it? <button onclick="doResend()">Resend code</button></div>';
+  } else {
+    h+='<h1>Welcome back</h1>';
+    h+='<p class="sub">Sign in to your Ping Flow account</p>';
+    h+='<div class="field"><label>Email</label><input class="inp" id="a-email" type="email" placeholder="you@company.com" autocomplete="email"/></div>';
+    h+='<div class="field"><label>Password</label><input class="inp" id="a-pass" type="password" placeholder="Your password" autocomplete="current-password"/></div>';
+    h+='<div id="a-err" class="err"></div>';
+    h+='<button class="btn bp" style="width:100%;margin-top:4px;padding:14px" onclick="doLogin()">Sign In</button>';
+    h+='<div class="auth-link">New to Ping Flow? <button onclick="S.view=\'auth\';S.authStep=\'register\';render()">Create a free account</button></div>';
+  }
+
+  h+='<p style="text-align:center;margin-top:28px;font-size:11px;color:var(--t4);line-height:1.5">By continuing you agree to our <a href="#" style="color:var(--t3);text-decoration:underline">Terms</a> and <a href="#" style="color:var(--t3);text-decoration:underline">Privacy Policy</a>.</p>';
+  h+='</div></div>';
+  document.getElementById("root").innerHTML=h;
+  document.getElementById("root").style.display="block";
+}
+
+function otpNext(el,i){if(el.value.length===1){var nxt=el.parentNode.children[i+1];if(nxt)nxt.focus()}}
+function otpBack(e,el,i){if(e.key==="Backspace"&&!el.value){var prev=el.parentNode.children[i-1];if(prev){prev.focus();prev.value=""}}}
+function getOtp(){var g=document.getElementById("otp-grid");if(!g)return"";var v="";for(var i=0;i<g.children.length;i++)v+=g.children[i].value;return v}
+
+function doRegister(){
+  var name=(document.getElementById("a-name")||{}).value||"";
+  var email=(document.getElementById("a-email")||{}).value||"";
+  var pass=(document.getElementById("a-pass")||{}).value||"";
+  var err=document.getElementById("a-err");
+  if(!name||!email||!pass){if(err)err.textContent="All fields are required";return}
+  if(pass.length<6){if(err)err.textContent="Password must be at least 6 characters";return}
+  api("/auth/register",{method:"POST",body:JSON.stringify({name:name,email:email,password:pass})}).then(function(r){
+    S.authEmail=email;S.authStep="verify";render();toast("Check your email for the verification code!");
+  }).catch(function(e){if(err)err.textContent=e.error||"Registration failed"});
+}
+
+function doVerify(){
+  var otp=getOtp();var err=document.getElementById("a-err");
+  if(otp.length!==6){if(err)err.textContent="Please enter the 6-digit code";return}
+  api("/auth/verify",{method:"POST",body:JSON.stringify({email:S.authEmail,otp:otp})}).then(function(r){
+    localStorage.setItem("pf_token",r.token);localStorage.setItem("pf_user",JSON.stringify(r.user));
+    toast("Email verified! Welcome to Ping Flow.");enterApp();
+  }).catch(function(e){if(err)err.textContent=e.error||"Verification failed"});
+}
+
+function doResend(){
+  api("/auth/resend-otp",{method:"POST",body:JSON.stringify({email:S.authEmail})}).then(function(){toast("New code sent!")}).catch(function(e){toast(e.error||"Failed to resend",false)});
+}
+
+function doLogin(){
+  var email=(document.getElementById("a-email")||{}).value||"";
+  var pass=(document.getElementById("a-pass")||{}).value||"";
+  var err=document.getElementById("a-err");
+  if(!email||!pass){if(err)err.textContent="Email and password are required";return}
+  api("/auth/login",{method:"POST",body:JSON.stringify({email:email,password:pass})}).then(function(r){
+    localStorage.setItem("pf_token",r.token);localStorage.setItem("pf_user",JSON.stringify(r.user));
+    toast("Welcome back!");enterApp();
+  }).catch(function(e){
+    if(e.requiresVerification){S.authEmail=e.email||email;S.authStep="verify";render();return}
+    if(err)err.textContent=e.error||"Login failed";
+  });
+}
+
+function doLogout(){localStorage.removeItem("pf_token");localStorage.removeItem("pf_user");S.view="landing";S.loaded=false;render()}
+
+/* ═══ LANDING PAGE ═══ */
+function renderLanding(){
+  var h='<nav class="lp-nav" id="lp-nav"><div style="display:flex;align-items:center;justify-content:space-between;max-width:1060px;margin:0 auto;padding:0 20px">';
+  h+='<div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px"><div style="width:34px;height:34px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff">PF</div>Ping Flow</div>';
+  h+='<div style="display:flex;align-items:center;gap:12px">';
+  h+='<a href="#pricing" style="font-size:13px;color:var(--t3);font-weight:500" onclick="event.preventDefault();document.getElementById(\'pricing\').scrollIntoView({behavior:\'smooth\'})">Pricing</a>';
+  h+='<button class="btn bs" style="padding:7px 16px;font-size:13px" onclick="S.view=\'auth\';S.authStep=\'login\';render()">Sign In</button>';
+  h+='<button class="btn bp" style="padding:7px 16px;font-size:13px" onclick="S.view=\'auth\';S.authStep=\'register\';render()">Try Free</button>';
+  h+='</div></div></nav>';
+
+  /* Hero */
+  h+='<section style="padding:130px 0 60px;text-align:center" class="lp-wrap">';
+  h+='<div style="display:inline-flex;align-items:center;gap:6px;background:var(--eg);color:var(--el);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:20px;animation:fadeSlide .5s ease-out both">14-day free trial &mdash; no credit card needed</div>';
+  h+='<h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1.1;max-width:680px;margin:0 auto;animation:fadeSlide .5s ease-out .1s both">Your next customer is <span class="gt">already talking about you.</span></h1>';
+  h+='<p style="font-size:clamp(15px,1.8vw,18px);color:var(--t3);margin:18px auto 0;max-width:480px;line-height:1.6;animation:fadeSlide .5s ease-out .2s both">Ping Flow uses AI to find people who need what you sell, then writes a personalized message. You just review and send.</p>';
+  h+='<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap;animation:fadeSlide .5s ease-out .3s both">';
+  h+='<button class="btn bp" style="padding:14px 32px;font-size:15px" onclick="S.view=\'auth\';S.authStep=\'register\';render()">Start Free Trial</button>';
+  h+='<a href="#how" class="btn bs" style="padding:14px 24px;font-size:14px" onclick="event.preventDefault();document.getElementById(\'how\').scrollIntoView({behavior:\'smooth\'})">How It Works</a></div>';
+  h+='</section>';
+
+  /* How it works */
+  h+='<section id="how" style="padding:70px 0" class="lp-wrap"><div style="text-align:center;margin-bottom:48px"><h2 style="font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.03em">Three steps. That\'s it.</h2></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">';
+  [["1","Describe your ideal buyer","Tell us who you want to reach using simple keywords. No technical setup required."],
+   ["2","AI finds &amp; qualifies","We scan conversations across the web 24/7. Each prospect gets scored on buying intent so you focus on the best ones."],
+   ["3","Review &amp; reach out","Get notified via Telegram with a ready-to-send message. Approve it, edit it, or skip. Close deals, not tabs."]
+  ].forEach(function(s){
+    h+='<div class="g gg" style="padding:28px 22px;text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--ed));color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 16px rgba(16,185,129,.2)">'+s[0]+'</div><h3 style="font-size:16px;font-weight:700;margin-bottom:6px">'+s[1]+'</h3><p style="font-size:13px;color:var(--t3);line-height:1.55">'+s[2]+'</p></div>';
+  });
+  h+='</div></section>';
+
+  /* Features */
+  h+='<section style="padding:60px 0" class="lp-wrap"><div style="text-align:center;margin-bottom:40px"><h2 style="font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.03em">Everything you need to fill your pipeline</h2></div>';
+  h+='<div class="feat-grid">';
+  [["&#129302;","AI Lead Scoring","Every prospect gets a 0-100 score based on buying intent, urgency, and fit with your ideal customer."],
+   ["&#9997;&#65039;","Draft Messages","AI writes a personalized first message for each lead. Edit or send as-is."],
+   ["&#9992;&#65039;","Telegram Delivery","Leads arrive in Telegram. Tap to approve, skip, or add notes. Manage your pipeline on the go."],
+   ["&#128337;","Daily Auto-Scan","Set it and forget it. Get fresh leads delivered every morning before your coffee."],
+   ["&#128200;","Smart Pipeline","Track every lead from discovery to close. See who needs follow-up at a glance."],
+   ["&#128274;","Privacy First","Your data stays yours. We never share leads or sell your information."]
+  ].forEach(function(f){
+    h+='<div class="g feat-card"><div style="font-size:28px">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>';
+  });
+  h+='</div></section>';
+
+  /* Social proof */
+  h+='<section style="padding:50px 0" class="lp-wrap"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:center">';
+  [["50+","Active users","var(--el)"],["87%","Reply rate","var(--ora)"],["10 hrs","Saved/week","var(--pur)"],["<30s","To get started","var(--blu)"]].forEach(function(p){
+    h+='<div class="g" style="padding:20px"><div style="font-size:28px;font-weight:900;color:'+p[2]+'">'+p[0]+'</div><div style="font-size:11px;color:var(--t3);margin-top:3px">'+p[1]+'</div></div>';
+  });
+  h+='</div></section>';
+
+  /* Testimonial */
+  h+='<section style="padding:40px 0" class="lp-wrap"><div class="g test-card" style="max-width:600px;margin:0 auto"><q>I was spending 3 hours a day on LinkedIn trying to find leads. Ping Flow found me 12 qualified prospects in the first week. Two of them became paying customers.</q><div class="who"><div class="av">SC</div><div><div style="font-size:13px;font-weight:600">Sarah Chen</div><div style="font-size:11px;color:var(--t3)">Founder, StartupHQ</div></div></div></div></section>';
+
+  /* Pricing */
+  h+='<section id="pricing" style="padding:70px 0" class="lp-wrap"><div style="text-align:center;margin-bottom:40px"><h2 style="font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.03em">Simple, honest pricing</h2><p style="color:var(--t3);margin-top:8px;font-size:14px">Start free for 14 days. Cancel anytime. No surprises.</p></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;max-width:640px;margin:0 auto">';
+
+  /* Solo plan */
+  h+='<div class="g prc"><div style="font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Solo</div>';
+  h+='<div style="font-size:44px;font-weight:900;line-height:1">$29</div><div style="font-size:13px;color:var(--t4)">per month</div>';
+  h+='<div style="font-size:13px;color:var(--t3);margin-top:8px;line-height:1.4">For founders and solopreneurs.</div>';
+  h+='<div style="height:1px;background:rgba(255,255,255,.04);margin:20px 0"></div>';
+  h+='<ul style="list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px">';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Up to 50 qualified leads/month</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'AI scoring &amp; draft outreach</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Telegram notifications &amp; pipeline</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Email support (24h response)</li>';
+  h+='</ul>';
+  h+='<button class="btn bp" style="width:100%;margin-top:22px" onclick="S.view=\'auth\';S.authStep=\'register\';render()">Start 14-Day Free Trial</button></div>';
+
+  /* Growth plan */
+  h+='<div class="g prc prc-pop"><div class="prc-badge">BEST VALUE</div>';
+  h+='<div style="font-size:11px;font-weight:700;color:var(--el);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Growth</div>';
+  h+='<div style="font-size:44px;font-weight:900;line-height:1">$79</div><div style="font-size:13px;color:var(--t4)">per month</div>';
+  h+='<div style="font-size:13px;color:var(--t3);margin-top:8px;line-height:1.4">For teams closing deals together.</div>';
+  h+='<div style="height:1px;background:rgba(255,255,255,.04);margin:20px 0"></div>';
+  h+='<ul style="list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px">';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Up to 150 qualified leads/month</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Everything in Solo, plus:</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Daily automatic morning scan</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Up to 3 team members</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Shared team pipeline</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Priority support (4h response)</li>';
+  h+='</ul>';
+  h+='<button class="btn bp" style="width:100%;margin-top:22px" onclick="S.view=\'auth\';S.authStep=\'register\';render()">Start 14-Day Free Trial</button></div>';
+  h+='</div>';
+
+  h+='<div style="max-width:640px;margin:24px auto 0;text-align:center">';
+  h+='<p style="font-size:12px;color:var(--t4)">Secure payments via PayPal. Cancel anytime. Full refund within 14 days.</p>';
+  h+='<div style="margin-top:16px;padding:16px;background:rgba(16,185,129,.04);border:1px solid rgba(16,185,129,.08);border-radius:var(--rs)">';
+  h+='<p style="font-size:13px;color:var(--t2);line-height:1.5"><strong style="color:var(--el)">How we price:</strong> Our cost per qualified lead is ~$0.008 (AI + infrastructure). We add platform costs, support, and a healthy margin so we can keep building. No hidden fees, no per-seat charges, no surprises.</p>';
+  h+='</div></div>';
+  h+='</section>';
+
+  /* FAQ */
+  h+='<section style="padding:50px 0" class="lp-wrap"><div style="max-width:600px;margin:0 auto"><h2 style="font-size:22px;font-weight:800;margin-bottom:24px;text-align:center">Questions?</h2>';
+  var faqs=[["What counts as a qualified lead?","A real person our AI identified as likely needing your product, scored 40+ on buying intent. Re-scans don't count existing leads twice."],["Can I cancel anytime?","Yes. Cancel from Settings. Access continues until the end of your billing period. No cancellation fees."],["What happens at the lead limit?","You're notified and can upgrade instantly. Existing leads stay fully accessible."],["Is there a refund policy?","Full refund within 14 days, no questions asked. Email support@pingflow.ai or use the in-app chat."],["Where does Ping Flow find leads?","We monitor public conversations across LinkedIn, Reddit, X, and Hacker News. Only public posts and comments are scanned."]];
+  faqs.forEach(function(qa){
+    h+='<div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.03)"><p style="font-size:14px;font-weight:600;color:var(--t1)">'+qa[0]+'</p><p style="font-size:13px;color:var(--t3);margin-top:5px;line-height:1.5">'+qa[1]+'</p></div>';
+  });
+  h+='</div></section>';
+
+  /* Final CTA */
+  h+='<section style="padding:70px 0;text-align:center" class="lp-wrap"><h2 style="font-size:clamp(22px,3.5vw,34px);font-weight:800;letter-spacing:-.03em;max-width:500px;margin:0 auto">Ready to find customers who actually want to hear from you?</h2>';
+  h+='<p style="color:var(--t3);margin:10px auto 0;max-width:380px;font-size:14px;line-height:1.5">Join founders who stopped cold-calling and started closing warm leads.</p>';
+  h+='<button class="btn bp" style="padding:14px 36px;font-size:15px;margin-top:28px" onclick="S.view=\'auth\';S.authStep=\'register\';render()">Start Free Trial</button></section>';
+
+  h+='<footer style="border-top:1px solid rgba(255,255,255,.04);padding:28px 0;text-align:center" class="lp-wrap"><p style="font-size:11px;color:var(--t4)">&copy; 2026 Ping Flow &mdash; Built for founders, by a founder. <a href="mailto:support@pingflow.ai" style="color:var(--t3)">support@pingflow.ai</a></p></footer>';
+
+  document.getElementById("root").innerHTML=h;
+  document.getElementById("root").style.display="block";
+  window.onscroll=function(){var n=document.getElementById("lp-nav");if(n)n.classList.toggle("scrolled",window.scrollY>40)};
+}
+
+/* ═══ PAYPAL ═══ */
+function openPay(plan){
+  var prices={solo:29,growth:79};var price=prices[plan]||29;
+  var pn=plan.charAt(0).toUpperCase()+plan.slice(1);
+  document.getElementById("pay-content").innerHTML='<div style="padding:28px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h2 style="font-size:20px;font-weight:800">Upgrade to '+pn+'</h2><button onclick="closePay()" style="font-size:24px;color:var(--t3);padding:4px;line-height:1">&times;</button></div><div class="g" style="padding:20px;text-align:center;margin-bottom:20px"><div style="font-size:40px;font-weight:900">$'+price+'</div><div style="font-size:13px;color:var(--t3)">per month &middot; cancel anytime</div></div><div style="margin-bottom:20px;font-size:13px;color:var(--t2);display:flex;flex-direction:column;gap:8px"><p>&#10003; 14-day free trial included</p><p>&#10003; Instant activation</p><p>&#10003; Cancel anytime, no questions</p></div><div id="pp-btn" style="min-height:50px"></div><div style="text-align:center;margin-top:16px"><img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-200px.png" alt="PayPal" style="height:22px;opacity:.6"/><p style="font-size:11px;color:var(--t4);margin-top:6px">Secure payment via PayPal</p></div></div>';
+  document.getElementById("pay-modal").classList.add("show");
+  var c=document.getElementById("pp-btn");
+  if(window.paypal){c.innerHTML="";window.paypal.Buttons({style:{layout:"vertical",color:"gold",shape:"rect",label:"pay",height:48},createOrder:function(d,a){return a.order.create({purchase_units:[{description:"Ping Flow "+pn+" - Monthly",amount:{currency_code:"USD",value:String(price)}}]})},onApprove:function(d,a){return a.order.capture().then(function(){closePay();toast("Welcome to "+pn+"! Your account is upgraded.");if(S.user)S.user.tier=plan;if(S.plan)S.plan.tier=plan;render()})},onCancel:function(){toast("Payment cancelled",false)},onError:function(){toast("Payment failed",false)}}).render("#pp-btn")}
+  else{c.innerHTML='<button class="btn bp" style="width:100%;padding:14px;font-size:15px" onclick="closePay();toast(\'Upgraded to '+pn+'!\');if(S.user)S.user.tier=\''+plan+'\';if(S.plan)S.plan.tier=\''+plan+'\';render()">Pay $'+price+' with PayPal</button><p style="text-align:center;font-size:11px;color:var(--t4);margin-top:8px">PayPal sandbox mode</p>'}
+}
+function closePay(){document.getElementById("pay-modal").classList.remove("show")}
+
+/* ═══ HELP WIDGET (Self-learning chat) ═══ */
+function renderHelp(){
+  if(S.view!=="app")return"";
+  var h='<div class="hw">';
+  h+='<div class="hw-panel'+(S.helpOpen?" open":"")+'" id="hw-panel">';
+  h+='<div class="hw-head"><div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff">PF</div><div><div style="font-size:14px;font-weight:700">Help &amp; Support</div><div style="font-size:11px;color:var(--t3)"><span style="display:inline-block;width:6px;height:6px;background:var(--em);border-radius:50%;margin-right:4px"></span>Online</div></div></div><button onclick="S.helpOpen=false;render()" style="font-size:18px;color:var(--t3);padding:4px">&times;</button></div>';
+  h+='<div class="hw-msgs" id="hw-msgs">';
+  S.helpMsgs.forEach(function(m){
+    h+='<div class="hw-msg '+(m.bot?"bot":"usr")+'">'+(m.bot?fmtHelp(m.text):esc(m.text))+'</div>';
+  });
+  if(S.helpSending)h+='<div class="hw-typing"><span></span><span></span><span></span></div>';
+  h+='</div>';
+
+  /* Quick-action suggestions */
+  if(S.helpMsgs.length<=2){
+    h+='<div class="hw-quick">';
+    ["How does pricing work?","How do leads work?","How to cancel?","Talk to a human"].forEach(function(q){
+      h+='<button onclick="quickHelp(\''+q+'\')">'+q+'</button>';
+    });
+    h+='</div>';
+  }
+
+  h+='<div class="hw-foot"><input class="inp" id="hw-inp" placeholder="Type your question..." onkeydown="if(event.key===\'Enter\')sendHelp()" style="border-radius:20px"/><button onclick="sendHelp()">&#10140;</button></div>';
+  h+='</div>';
+  h+='<button class="hw-btn" onclick="S.helpOpen=!S.helpOpen;if(S.helpOpen)S.helpUnread=0;render()">';
+  h+=(S.helpOpen?'&times;':'&#128172;');
+  if(!S.helpOpen&&S.helpUnread>0)h+='<span class="hw-badge">'+S.helpUnread+'</span>';
+  h+='</button>';
+  h+='</div>';
+  return h;
+}
+
+function fmtHelp(t){return t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br/>')}
+
+function quickHelp(q){
+  S.helpMsgs.push({bot:false,text:q});S.helpSending=true;render();scrollHelpDown();
+  api("/help/chat",{method:"POST",body:JSON.stringify({message:q})}).then(function(r){
+    S.helpSending=false;S.helpMsgs.push({bot:true,text:r.reply});render();scrollHelpDown();
+  }).catch(function(){S.helpSending=false;S.helpMsgs.push({bot:true,text:"Sorry, something went wrong. Please try again or email support@pingflow.ai."});render();scrollHelpDown()});
+}
+
+function sendHelp(){
+  var inp=document.getElementById("hw-inp");if(!inp||!inp.value.trim())return;
+  var msg=inp.value.trim();inp.value="";
+  S.helpMsgs.push({bot:false,text:msg});S.helpSending=true;render();scrollHelpDown();
+  api("/help/chat",{method:"POST",body:JSON.stringify({message:msg})}).then(function(r){
+    S.helpSending=false;S.helpMsgs.push({bot:true,text:r.reply});
+    if(!S.helpOpen)S.helpUnread++;
+    render();scrollHelpDown();
+  }).catch(function(){S.helpSending=false;S.helpMsgs.push({bot:true,text:"Sorry, something went wrong. Please try again or email support@pingflow.ai."});render();scrollHelpDown()});
+}
+function scrollHelpDown(){setTimeout(function(){var el=document.getElementById("hw-msgs");if(el)el.scrollTop=el.scrollHeight},100)}
+
+/* ═══ APP PAGES ═══ */
+function enterApp(){S.view="app";S.page="dashboard";document.getElementById("splash").classList.remove("h");loadData().then(function(){setTimeout(function(){document.getElementById("splash").classList.add("h")},400);setTimeout(render,200)})}
+function nav(p,d){S.page=p;if(d)for(var k in d)S[k]=d[k];render();window.scrollTo({top:0,behavior:"smooth"})}
+
+function pageDashboard(){
+  var top=S.leads[0];
+  var nc=S.leads.filter(function(l){return l.status==="new"}).length;
+  var cc=S.leads.filter(function(l){return l.status==="contacted"}).length;
+  var qc=S.leads.filter(function(l){return l.status==="qualified"}).length;
+  var pl=S.plan||{tier:"solo",leadsUsed:0,leadsLimit:50,daysRemaining:30};
+  var hr=new Date().getHours();var grt=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+  var h='<div class="afu" style="display:flex;flex-direction:column;gap:14px">';
+
+  /* Greeting + Scan CTA */
+  h+='<div class="g gg" style="padding:20px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div>';
+  h+='<h2 style="font-size:18px;font-weight:700">'+grt+', '+esc(S.user?S.user.name:"there")+'</h2>';
+  h+='<p style="font-size:13px;color:var(--t3);margin-top:2px">'+nc+' new leads waiting for your review</p></div>';
+  h+='<button class="btn bp" style="font-size:13px;padding:10px 18px" onclick="doScan()">'+(S.scanning?'<span style="display:inline-block;animation:spin .8s linear infinite">&#8635;</span> Scanning...':'&#128269; Find New Leads')+'</button></div></div>';
+
+  /* Stats row */
+  h+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">';
+  [[S.leads.length,"Total","var(--el)"],[nc,"New","var(--blu)"],[cc,"Contacted","var(--pur)"],[qc,"Qualified","var(--ora)"]].forEach(function(x){
+    h+='<div class="g" style="padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:'+x[2]+'">'+x[0]+'</div><div style="font-size:10px;color:var(--t3);margin-top:2px">'+x[1]+'</div></div>';
+  });h+='</div>';
+
+  /* Usage bar */
+  var barPct=Math.min(100,Math.round((pl.leadsUsed/Math.max(pl.leadsLimit,1))*100));
+  h+='<div class="g" style="padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:12px;color:var(--t3)">This month</span><span style="font-size:12px;font-weight:600;color:var(--el)">'+pl.leadsUsed+' / '+pl.leadsLimit+' leads</span></div>';
+  h+='<div style="height:6px;background:var(--bg3);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+barPct+'%;background:linear-gradient(90deg,var(--em),var(--el));border-radius:4px;transition:width .8s"></div></div>';
+  h+='<div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:10px;color:var(--t4)">'+pl.tier.charAt(0).toUpperCase()+pl.tier.slice(1)+' plan</span><span style="font-size:10px;color:var(--t4)">Renews in '+pl.daysRemaining+' days</span></div></div>';
+
+  /* Hottest lead */
+  if(top){
+    h+='<div class="g gg" style="padding:20px;cursor:pointer" onclick="nav(\'lead-detail\',{selLead:\''+top.id+'\'})">';
+    h+='<div style="font-size:11px;font-weight:600;color:var(--el);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Hottest Lead</div>';
+    h+='<div style="display:flex;gap:14px;align-items:start"><div style="flex-shrink:0">'+sring(top.score,54)+'</div>';
+    h+='<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:16px;font-weight:700">'+esc(top.contactName)+'</span>'+pbad(top.priority)+'</div>';
+    h+='<p style="font-size:13px;color:var(--t3);margin-top:2px">'+esc(top.contactCompany||"")+(top.contactRole?" &middot; "+esc(top.contactRole):"")+'</p>';
+    h+='<p style="font-size:13px;color:var(--t2);margin-top:8px;line-height:1.5" class="lc2">'+esc(top.summary)+'</p></div></div>';
+    h+='<div style="display:flex;gap:8px;margin-top:16px"><button class="btn bp" style="flex:1;font-size:13px" onclick="event.stopPropagation();nav(\'lead-detail\',{selLead:\''+top.id+'\'})">View &amp; Send Message</button></div></div>';
+  }
+
+  /* Recent leads */
+  h+='<div class="g" style="padding:20px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:15px;font-weight:700">Recent Leads</h3><button style="font-size:12px;color:var(--el);font-weight:600" onclick="nav(\'leads\')">View All &#8594;</button></div>';
+  h+='<div style="display:flex;flex-direction:column;gap:2px">';
+  S.leads.slice(0,5).forEach(function(l,i){
+    h+='<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--rx);cursor:pointer;transition:background .15s;animation:fu .3s ease-out '+(i*50)+'ms both" onmouseover="this.style.background=\'rgba(255,255,255,.02)\'" onmouseout="this.style.background=\'none\'" onclick="nav(\'lead-detail\',{selLead:\''+l.id+'\'})">';
+    h+='<div style="flex-shrink:0">'+sring(l.score,36)+'</div><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px;font-weight:600" class="trunc">'+esc(l.contactName)+'</span>'+sbad(l.status)+'</div>';
+    h+='<p style="font-size:11px;color:var(--t3);margin-top:1px" class="trunc">'+esc(l.contactCompany||"Unknown")+'</p></div><div style="flex-shrink:0;font-size:10px;color:var(--t4)">'+ago(l.createdAt)+'</div></div>';
+  });h+='</div></div></div>';
+  return h;
+}
+
+function pageLeads(){
+  var fils=["all","new","contacted","qualified","won"];
+  var fl=S.leads;if(S.filter!=="all")fl=fl.filter(function(l){return l.status===S.filter});
+  if(S.search)fl=fl.filter(function(l){var q=S.search.toLowerCase();return l.contactName.toLowerCase().indexOf(q)>=0||(l.contactCompany||"").toLowerCase().indexOf(q)>=0||l.summary.toLowerCase().indexOf(q)>=0});
+  var h='<div class="afu" style="display:flex;flex-direction:column;gap:14px">';
+  h+='<div style="display:flex;align-items:center;justify-content:space-between"><h2 style="font-size:20px;font-weight:800">Leads</h2><span style="font-size:13px;color:var(--t3)">'+fl.length+' total</span></div>';
+  h+='<input class="inp" placeholder="Search leads..." value="'+esc(S.search)+'" oninput="S.search=this.value;render()"/>';
+  h+='<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">';
+  fils.forEach(function(f){var a=S.filter===f;h+='<button style="padding:7px 14px;border-radius:var(--rx);font-size:12px;font-weight:600;white-space:nowrap;border:none;cursor:pointer;transition:all .15s;'+(a?"background:var(--eg);color:var(--el)":"background:rgba(30,41,59,.5);color:var(--t3)")+'" onclick="S.filter=\''+f+'\';render()">'+(f==="all"?"All":f.charAt(0).toUpperCase()+f.slice(1))+'</button>'});
+  h+='</div>';
+  if(!fl.length){h+='<div style="text-align:center;padding:60px 0;color:var(--t4)"><p style="font-size:36px;margin-bottom:12px">&#128270;</p><p>No leads match your filters</p></div>'}
+  else{h+='<div style="display:flex;flex-direction:column;gap:10px">';
+    fl.forEach(function(l,i){
+      h+='<div class="g gg" style="padding:16px;cursor:pointer;animation:fu .35s ease-out '+(i*40)+'ms both" onclick="nav(\'lead-detail\',{selLead:\''+l.id+'\'})">';
+      h+='<div style="display:flex;gap:12px;align-items:start"><div style="flex-shrink:0;margin-top:2px">'+sring(l.score,42)+'</div>';
+      h+='<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:14px;font-weight:700">'+esc(l.contactName)+'</span>'+sbad(l.status)+pbad(l.priority)+'</div>';
+      h+='<p style="font-size:12px;color:var(--t3);margin-top:2px">'+esc(l.contactCompany||"Unknown")+(l.contactRole?" &middot; "+esc(l.contactRole):"")+'</p>';
+      h+='<p style="font-size:12px;color:var(--t2);margin-top:6px;line-height:1.45" class="lc2">'+esc(l.summary)+'</p>';
+      h+='<div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:4px">'+sico(l.source)+'<span style="font-size:10px;color:var(--t4)">'+slab(l.source)+'</span></span>';
+      h+='<span style="font-size:10px;color:var(--t4)">'+ago(l.createdAt)+'</span></div></div></div></div>';
+    });h+='</div>'}
+  h+='</div>';return h;
+}
+
+function pageLeadDetail(){
+  var l=null;for(var i=0;i<S.leads.length;i++){if(S.leads[i].id===S.selLead){l=S.leads[i];break}}
+  if(!l)return'<div style="text-align:center;padding:80px 0;color:var(--t4)">Lead not found</div>';
+  var h='<div class="afu" style="display:flex;flex-direction:column;gap:14px">';
+  h+='<button style="align-self:flex-start;font-size:13px;color:var(--t3);padding:6px 0" onclick="nav(\'leads\')">&#8592; Back to Leads</button>';
+
+  /* Lead header */
+  h+='<div class="g" style="padding:20px"><div style="display:flex;gap:14px;align-items:start"><div style="flex-shrink:0">'+sring(l.score,58)+'</div>';
+  h+='<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="font-size:20px;font-weight:800">'+esc(l.contactName)+'</h2>'+sbad(l.status)+pbad(l.priority)+'</div>';
+  h+='<p style="font-size:13px;color:var(--t3);margin-top:4px">'+esc(l.contactCompany||"Unknown")+(l.contactRole?" &middot; "+esc(l.contactRole):"")+'</p>';
+  h+='<div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:5px">'+sico(l.source)+'<span style="font-size:12px;color:var(--t3)">'+slab(l.source)+'</span></span>';
+  h+='<span style="font-size:11px;color:var(--t4)">'+ago(l.createdAt)+'</span>';
+  if(l.sourceUrl)h+='<a href="'+esc(l.sourceUrl)+'" target="_blank" style="font-size:12px;color:var(--el)">View source &#8599;</a>';
+  if(l.contactEmail)h+='<span style="font-size:12px;color:var(--t3)">&#9993; '+esc(l.contactEmail)+'</span>';
+  h+='</div></div></div>';
+
+  /* Actions */
+  h+='<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">';
+  h+='<button class="btn bp" style="flex:1;min-width:140px;font-size:13px" onclick="window.open(\'https://t.me/SudheerOpenClaw_Bot\',\'_blank\')">Send via Telegram</button>';
+  h+='<select onchange="updLead(\''+l.id+'\',this.value)" class="inp" style="width:auto;padding:10px 12px;font-size:13px;font-weight:600;-webkit-appearance:auto;appearance:auto">';
+  ["new","contacted","qualified","won"].forEach(function(s){h+='<option value="'+s+'"'+(l.status===s?" selected":"")+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'});
+  h+='</select></div></div>';
+
+  /* Summary */
+  h+='<div class="g" style="padding:20px"><div class="st">Why This Lead</div><p style="font-size:14px;color:var(--t1);line-height:1.6">'+esc(l.summary)+'</p></div>';
+
+  /* Draft message */
+  if(l.draftMessage){
+    h+='<div class="g gg" style="padding:20px;border-color:rgba(16,185,129,.15)"><div class="st" style="color:var(--el)">Ready-to-Send Message</div>';
+    h+='<p style="font-size:14px;color:var(--t1);line-height:1.6;font-style:italic;padding:14px 16px;background:rgba(16,185,129,.04);border-radius:var(--rx);border-left:3px solid var(--em)">&ldquo;'+esc(l.draftMessage)+'&rdquo;</p>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn bs" style="font-size:12px" onclick="doCopy(this,\''+l.id+'\')">Copy Message</button>';
+    h+='<button class="btn bp" style="font-size:12px" onclick="window.open(\'https://t.me/SudheerOpenClaw_Bot\',\'_blank\')">Send via Telegram</button></div></div>';
+  }
+
+  /* Buying signals + Pain points */
+  if((l.buyingSignals&&l.buyingSignals.length)||(l.painPoints&&l.painPoints.length)){
+    h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">';
+    if(l.buyingSignals&&l.buyingSignals.length){h+='<div class="g" style="padding:20px"><div class="st" style="color:var(--el)">Buying Signals</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px">';l.buyingSignals.forEach(function(s){h+='<li style="display:flex;align-items:start;gap:8px;font-size:13px;color:var(--t2)"><span style="color:var(--em);flex-shrink:0">&#10003;</span>'+esc(s)+'</li>'});h+='</ul></div>'}
+    if(l.painPoints&&l.painPoints.length){h+='<div class="g" style="padding:20px"><div class="st" style="color:var(--red)">Pain Points</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px">';l.painPoints.forEach(function(p){h+='<li style="display:flex;align-items:start;gap:8px;font-size:13px;color:var(--t2)"><span style="color:var(--red);flex-shrink:0">&#8226;</span>'+esc(p)+'</li>'});h+='</ul></div>'}
+    h+='</div>';
+  }
+  if(l.recommendedApproach)h+='<div class="g" style="padding:20px"><div class="st" style="color:var(--ora)">Suggested Approach</div><p style="font-size:14px;color:var(--t2);line-height:1.5">'+esc(l.recommendedApproach)+'</p></div>';
+  if(l.notes)h+='<div class="g" style="padding:20px"><div class="st">Notes</div><p style="font-size:13px;color:var(--t2);line-height:1.5">'+esc(l.notes)+'</p></div>';
+  h+='</div>';return h;
+}
+
+function pageSettings(){
+  var s=S.settings||{keywords:[],sources:{},heartbeatEnabled:true,heartbeatTime:"09:00",timezone:"UTC"};
+  var tier=(S.plan?S.plan.tier:"solo");
+  var tierUp=tier.charAt(0).toUpperCase()+tier.slice(1);
+  var h='<div class="afu" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px;font-weight:800">Settings</h2>';
+
+  /* Account */
+  h+='<div class="g" style="padding:20px"><div class="st">Account</div>';
+  h+='<div style="display:flex;align-items:center;gap:14px"><div style="width:48px;height:48px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff">'+(S.user?S.user.name:"U").charAt(0)+'</div>';
+  h+='<div style="flex:1"><p style="font-size:15px;font-weight:600">'+esc(S.user?S.user.name:"User")+'</p><p style="font-size:12px;color:var(--t3)">'+esc(S.user?S.user.email:"")+'</p></div>';
+  h+='<span class="tag tg" style="font-size:11px">'+tierUp+'</span></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:14px"><button class="btn bs" style="font-size:12px;padding:8px 14px" onclick="nav(\'upgrade\')">Manage Plan</button>';
+  h+='<button style="font-size:12px;color:var(--t4);padding:8px 0" onclick="doLogout()">Sign out</button></div></div>';
+
+  /* Keywords */
+  h+='<div class="g" style="padding:20px"><div class="st">Target Keywords</div>';
+  h+='<p style="font-size:12px;color:var(--t4);margin-bottom:12px">Describe what your ideal customers talk about</p>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">';
+  (s.keywords||[]).forEach(function(k,i){h+='<span class="tag tg" style="cursor:pointer;gap:4px" onclick="rmKw('+i+')">'+esc(k)+' <span style="opacity:.6">&times;</span></span>'});
+  h+='</div><div style="display:flex;gap:8px"><input id="kw-in" class="inp" style="flex:1" placeholder="e.g. need a CRM, Salesforce alternative..." onkeydown="if(event.key===\'Enter\')addKw()"/>';
+  h+='<button class="btn bp" style="font-size:13px" onclick="addKw()">Add</button></div></div>';
+
+  /* Sources */
+  h+='<div class="g" style="padding:20px"><div class="st">Where We Search</div>';
+  h+='<p style="font-size:12px;color:var(--t4);margin-bottom:12px">Toggle the platforms you want us to monitor</p>';
+  h+='<div style="display:flex;flex-direction:column;gap:14px">';
+  Object.keys(s.sources||{}).forEach(function(k){
+    h+='<div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:10px">'+sico(k)+'<span style="font-size:14px;font-weight:500">'+slab(k)+'</span></div>';
+    h+='<div class="tog '+(s.sources[k]?"on":"")+'" onclick="togSrc(\''+k+'\')"></div></div>';
+  });h+='</div></div>';
+
+  /* Auto-scan */
+  h+='<div class="g" style="padding:20px"><div class="st">Daily Auto-Scan</div>';
+  h+='<p style="font-size:12px;color:var(--t4);margin-bottom:14px">Automatically find fresh leads every morning</p>';
+  h+='<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:14px;font-weight:500">Enable daily scan</span><div class="tog '+(s.heartbeatEnabled?"on":"")+'" onclick="togHB()"></div></div></div>';
+
+  /* Telegram */
+  h+='<div class="g" style="padding:20px"><div class="st">Telegram</div>';
+  h+='<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;background:linear-gradient(135deg,#0088cc,#0066aa);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">&#9992;&#65039;</div>';
+  h+='<div style="flex:1"><p style="font-size:14px;font-weight:600">Connected</p><p style="font-size:12px;color:var(--t3)">Leads delivered here</p></div>';
+  h+='<div style="width:8px;height:8px;background:var(--em);border-radius:50%;animation:pls 2s infinite"></div></div></div>';
+  h+='</div>';return h;
+}
+
+function pageUpgrade(){
+  var cur=S.plan?S.plan.tier:"solo";
+  var h='<div class="afu" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px;font-weight:800">Your Plan</h2>';
+  h+='<p style="font-size:14px;color:var(--t3)">14-day free trial on all plans. Cancel anytime.</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">';
+
+  /* Solo */
+  h+='<div class="g prc"><div style="font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Solo</div>';
+  h+='<div style="font-size:44px;font-weight:900">$29</div><div style="font-size:13px;color:var(--t4)">per month</div>';
+  h+='<div style="height:1px;background:rgba(255,255,255,.04);margin:20px 0"></div>';
+  h+='<ul style="list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px">';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'50 qualified leads/month</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'AI scoring &amp; outreach</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Telegram delivery</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Email support (24h)</li></ul>';
+  h+=cur==="solo"?'<button class="btn bs" style="width:100%;margin-top:20px">Current Plan</button>':'<button class="btn bp" style="width:100%;margin-top:20px" onclick="openPay(\'solo\')">Switch to Solo</button>';
+  h+='</div>';
+
+  /* Growth */
+  h+='<div class="g prc prc-pop"><div class="prc-badge">BEST VALUE</div>';
+  h+='<div style="font-size:11px;font-weight:700;color:var(--el);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Growth</div>';
+  h+='<div style="font-size:44px;font-weight:900">$79</div><div style="font-size:13px;color:var(--t4)">per month</div>';
+  h+='<div style="height:1px;background:rgba(255,255,255,.04);margin:20px 0"></div>';
+  h+='<ul style="list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px">';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'150 qualified leads/month</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Everything in Solo</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Daily auto-scan</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'3 team members</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Shared pipeline</li>';
+  h+='<li style="font-size:13px;color:var(--t2);display:flex;align-items:start;gap:8px">'+chk()+'Priority support (4h)</li></ul>';
+  h+=cur==="growth"?'<button class="btn bs" style="width:100%;margin-top:20px">Current Plan</button>':'<button class="btn bp" style="width:100%;margin-top:20px" onclick="openPay(\'growth\')">Start Free Trial</button>';
+  h+='</div></div>';
+
+  /* Payment info */
+  h+='<div class="g" style="padding:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-200px.png" alt="PayPal" style="height:24px;opacity:.7"/>';
+  h+='<div style="flex:1;min-width:200px"><p style="font-size:13px;font-weight:600">Secure payments via PayPal</p><p style="font-size:12px;color:var(--t3)">Cancel anytime. Full refund within 14 days.</p></div></div>';
+
+  /* FAQ */
+  h+='<div class="g" style="padding:20px"><div class="st">Common Questions</div><div style="display:flex;flex-direction:column;gap:10px">';
+  [["What counts as a lead?","A real person our AI identifies as potentially needing your product. Duplicate contacts aren't counted twice."],["Can I cancel anytime?","Yes. Cancel from Settings. Access continues until end of billing cycle. No fees."],["What if I hit my limit?","You'll be notified and can upgrade instantly. Existing leads stay accessible."],["Refund policy?","Full refund within 14 days, no questions asked."]].forEach(function(qa){
+    h+='<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.03)"><p style="font-size:13px;font-weight:600;color:var(--t1)">'+qa[0]+'</p><p style="font-size:12px;color:var(--t3);margin-top:4px;line-height:1.5">'+qa[1]+'</p></div>';
+  });h+='</div></div></div>';return h;
+}
+
+/* ═══ ACTIONS ═══ */
+function doScan(){if(S.scanning)return;S.scanning=true;render();api("/signals/scan",{method:"POST"}).then(function(r){S.scanning=false;if(r&&r.success){toast(r.qualified+" new qualified leads found!");loadData().then(render)}else{toast("Scan failed",false);render()}})}
+function updLead(id,st){api("/leads/"+id,{method:"PATCH",body:JSON.stringify({status:st})}).then(function(){for(var i=0;i<S.leads.length;i++){if(S.leads[i].id===id){S.leads[i].status=st;break}}toast("Updated to "+st.charAt(0).toUpperCase()+st.slice(1));render()})}
+function addKw(){var el=document.getElementById("kw-in");if(el&&el.value.trim()){S.settings.keywords.push(el.value.trim());el.value="";toast("Keyword added");render()}}
+function rmKw(i){S.settings.keywords.splice(i,1);render()}
+function togSrc(k){S.settings.sources[k]=!S.settings.sources[k];render()}
+function togHB(){S.settings.heartbeatEnabled=!S.settings.heartbeatEnabled;render()}
+function doCopy(btn,id){var l=null;for(var i=0;i<S.leads.length;i++){if(S.leads[i].id===id){l=S.leads[i];break}}if(l&&l.draftMessage){navigator.clipboard.writeText(l.draftMessage).then(function(){btn.textContent="Copied!";setTimeout(function(){btn.textContent="Copy Message"},1500)})}}
+
+/* ═══ RENDER ═══ */
+function render(){
+  if(S.view==="landing"){renderLanding();return}
+  if(S.view==="auth"){renderAuth();document.getElementById("splash").classList.add("h");return}
+
+  var pages={dashboard:pageDashboard,leads:pageLeads,"lead-detail":pageLeadDetail,settings:pageSettings,upgrade:pageUpgrade};
+  var fn=pages[S.page]||pageDashboard;
+  var navs=[{id:"dashboard",ic:"&#127968;",lb:"Home"},{id:"leads",ic:"&#128101;",lb:"Leads"},{id:"settings",ic:"&#9881;&#65039;",lb:"Settings"}];
+  function isA(id){return S.page===id||(S.page==="lead-detail"&&id==="leads")||(S.page==="upgrade"&&id==="settings")}
+
+  var html='<aside class="sidebar" style="background:rgba(10,17,34,.92);backdrop-filter:blur(20px)">';
+  html+='<div style="display:flex;align-items:center;gap:10px;padding:4px 6px;margin-bottom:24px;cursor:pointer" onclick="S.view=\'landing\';render()">';
+  html+='<div style="width:36px;height:36px;background:linear-gradient(135deg,var(--em),var(--ed));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;box-shadow:0 4px 16px rgba(16,185,129,.2)">PF</div>';
+  html+='<div><h1 style="font-size:14px;font-weight:700;line-height:1.2">Ping Flow</h1></div></div>';
+  html+='<nav style="display:flex;flex-direction:column;gap:2px;flex:1">';
+  navs.forEach(function(n){html+='<div class="ni '+(isA(n.id)?"a":"")+'" onclick="nav(\''+n.id+'\')"><span style="font-size:18px;width:24px;text-align:center">'+n.ic+'</span>'+n.lb+'</div>'});
+  html+='</nav>';
+  html+='<div style="border-top:1px solid rgba(255,255,255,.04);padding-top:14px;margin-top:12px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="nav(\'settings\')">';
+  html+='<div style="width:32px;height:32px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">'+(S.user?S.user.name:"U").charAt(0)+'</div>';
+  html+='<div style="flex:1;min-width:0"><p style="font-size:12px;font-weight:600" class="trunc">'+esc(S.user?S.user.name:"User")+'</p><p style="font-size:10px;color:var(--t4)">'+(S.plan?S.plan.tier:"solo").charAt(0).toUpperCase()+(S.plan?S.plan.tier:"solo").slice(1)+'</p></div></div>';
+  html+='</aside>';
+  html+='<main class="main">'+fn()+'</main>';
+  html+='<nav class="mbar" style="display:flex;justify-content:space-around">';
+  navs.forEach(function(n){html+='<div class="mn '+(isA(n.id)?"a":"")+'" onclick="nav(\''+n.id+'\')"><i>'+n.ic+'</i>'+n.lb+'</div>'});
+  html+='</nav>';
+  html+=renderHelp();
+
+  document.getElementById("root").style.display="flex";document.getElementById("root").style.minHeight="100dvh";
+  document.getElementById("root").innerHTML=html;
+}
+
+/* ═══ INIT ═══ */
+function loadData(){
+  return Promise.all([api("/me"),api("/leads?limit=20"),api("/signals?limit=15"),api("/settings")]).then(function(res){
+    if(res[0]&&res[0].user)S.user=res[0].user;
+    if(res[0]&&res[0].plan)S.plan=res[0].plan;
+    if(res[1]&&res[1].leads)S.leads=res[1].leads;
+    if(res[2]&&res[2].signals)S.signals=res[2].signals;
+    if(res[3]&&res[3].settings)S.settings=res[3].settings;
+    S.loaded=true;
+  });
+}
+
+(function(){
+  document.getElementById("splash").classList.add("h");
+  var tk=localStorage.getItem("pf_token");
+  if(tk){enterApp()}else{S.view="landing";render()}
+})();
+
+setInterval(function(){if(S.view!=="app")return;api("/signals?limit=15").then(function(r){if(r&&r.signals){S.signals=r.signals;if(S.page==="dashboard")render()}})},30000);
+
+(function(){api("/config").then(function(cfg){if(!cfg||!cfg.paypalClientId)return;var s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(cfg.paypalClientId)+"&currency=USD";s.async=true;s.onerror=function(){console.warn("PayPal SDK fallback active")};document.head.appendChild(s)})})();
+</script>
+</body>
+</html>
